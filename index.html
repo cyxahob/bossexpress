@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOSS EXPRESS LLC | International Multimodal Freight Forwarding</title>
+  <title>BOSS EXPRESS | International Multimodal Freight Forwarding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-primary: #FFFFFF;
@@ -418,6 +417,14 @@
       margin-bottom: 14px;
     }
 
+    .form-disclaimer {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
     label {
       display: block;
       font-size: 12px;
@@ -773,87 +780,6 @@
       border-bottom: none;
     }
 
-    /* Interactive Shipment Timeline */
-    .shipment-timeline {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 4px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-light);
-      min-width: 440px;
-    }
-
-    .tl-step {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-    }
-
-    .tl-step:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      width: 100%;
-      height: 2px;
-      background: var(--border-strong);
-      z-index: 1;
-    }
-
-    .tl-step.done:not(:last-child)::after {
-      background: var(--navy-900);
-    }
-
-    .tl-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 2px solid var(--border-strong);
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 5px;
-    }
-
-    .tl-step.done .tl-dot {
-      background: var(--navy-900);
-      border-color: var(--navy-900);
-    }
-
-    .tl-step.active .tl-dot {
-      background: var(--accent-orange);
-      border-color: var(--accent-orange);
-      box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.18);
-    }
-
-    .tl-label {
-      font-size: 10px;
-      line-height: 1.25;
-      color: var(--text-muted);
-      font-weight: 500;
-      padding: 0 2px;
-    }
-
-    .tl-step.done .tl-label {
-      color: var(--navy-900);
-      font-weight: 600;
-    }
-
-    .tl-step.active .tl-label {
-      color: var(--accent-orange);
-      font-weight: 700;
-    }
-
     /* RFQ Section */
     .rfq-grid {
       display: grid;
@@ -910,6 +836,21 @@
       gap: 16px;
     }
 
+    .alert-msg {
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-msg.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #5EEAD4;
+    }
+
     /* Footer */
     footer {
       background: var(--navy-900);
@@ -936,214 +877,6 @@
       gap: 12px;
       color: #94A3B8;
       font-size: 12px;
-    }
-
-    /* CLIENT PORTAL MODAL & WORKSPACE */
-    .portal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(0, 36, 61, 0.65);
-      backdrop-filter: blur(4px);
-      overflow-y: auto;
-      padding: 24px;
-    }
-
-    .portal-overlay.open {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .portal-modal {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 1120px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
-      margin: auto;
-    }
-
-    .portal-header {
-      background: var(--navy-900);
-      color: #FFFFFF;
-      padding: 18px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .portal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .portal-badge {
-      background: var(--accent-orange);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .portal-close {
-      background: rgba(255, 255, 255, 0.12);
-      border: none;
-      color: #FFFFFF;
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius);
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .portal-close:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .auth-box {
-      max-width: 440px;
-      margin: 48px auto;
-      padding: 32px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      background: var(--bg-secondary);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 20px;
-      background: #FFFFFF;
-    }
-
-    .auth-tab {
-      padding: 9px;
-      border: none;
-      background: transparent;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      color: var(--text-secondary);
-    }
-
-    .auth-tab.active {
-      background: var(--navy-900);
-      color: #FFFFFF;
-    }
-
-    .portal-body {
-      padding: 28px;
-    }
-
-    .portal-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .portal-nav-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .p-tab {
-      padding: 8px 16px;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--text-secondary);
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .p-tab.active {
-      background: var(--navy-900);
-      color: #FFFFFF;
-      border-color: var(--navy-900);
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .st-Booking { background: #E0F2FE; color: #0369A1; }
-    .st-AtPort { background: #FEF3C7; color: #B45309; }
-    .st-InTransit { background: #DBEAFE; color: #1D4ED8; }
-    .st-Customs { background: #FCE7F3; color: #BE185D; }
-    .st-Delivered { background: #CCFBF1; color: #0F766E; }
-
-    .alert-msg {
-      padding: 10px 14px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .alert-msg.error {
-      display: block;
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #FCA5A5;
-    }
-
-    .alert-msg.success {
-      display: block;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #5EEAD4;
-    }
-
-    .admin-panel-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent-orange);
-      padding: 22px;
-      border-radius: var(--radius);
-      margin-bottom: 24px;
-    }
-
-    .doc-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      color: var(--navy-900);
-      padding: 3px 8px;
-      border-radius: 3px;
-      font-size: 12px;
-      text-decoration: none;
-      margin-right: 6px;
-      margin-bottom: 4px;
-    }
-
-    .doc-link:hover {
-      border-color: var(--accent-orange);
-      color: var(--accent-orange);
     }
 
     /* Mobile Adaptability Fixes */
@@ -1224,22 +957,6 @@
       section {
         padding: 42px 0;
       }
-      .portal-overlay {
-        padding: 8px;
-      }
-      .portal-header {
-        padding: 12px 14px;
-      }
-      .portal-body {
-        padding: 14px;
-      }
-      .auth-box {
-        margin: 16px auto;
-        padding: 16px;
-      }
-      .shipment-timeline {
-        min-width: 340px;
-      }
     }
   </style>
 </head>
@@ -1283,7 +1000,7 @@
           <button type="button" class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
           <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <button type="button" class="btn btn-navy btn-sm" onclick="openPortal()" id="portalHeaderBtn" data-i18n="navPortal">Личный кабинет</button>
+        <a href="#rfq" class="btn btn-navy btn-sm" data-i18n="navEmailCta">Написать на почту</a>
       </div>
     </div>
   </header>
@@ -1292,7 +1009,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow" data-i18n="heroEyebrow">МЕЖДУНАРОДНАЯ ЭКСПЕДИТОРСКАЯ КОМПАНИЯ</div>
+        <div class="eyebrow" data-i18n="heroEyebrow">МЕЖДУНАРОДНАЯ ЭКСПЕДИТОРСКАЯ ВИТРИНА</div>
         <h1 data-i18n="heroTitle">Мультимодальная контейнерная и наземная логистика для B2B-поставок</h1>
         <p class="hero-desc" data-i18n="heroDesc">
           Организуем морские (FCL/LCL), железнодорожные и автомобильные перевозки из Китая, Турции, ОАЭ, Индии, Юго-Восточной Азии и Европы в Россию с таможенным оформлением и прозрачными мультивалютными расчетами.
@@ -1300,7 +1017,7 @@
 
         <div class="hero-cta-group">
           <a href="#calculator" class="btn btn-primary" data-i18n="heroCtaCalc">Рассчитать стоимость</a>
-          <button type="button" class="btn btn-outline" onclick="openPortal()" data-i18n="heroCtaPortal">Отследить груз в кабинете</button>
+          <a href="mailto:logistics@bossexpress-cargo.ru" class="btn btn-outline" data-i18n="heroCtaMail">Запросить по email</a>
         </div>
 
         <div class="hero-metrics">
@@ -1323,7 +1040,7 @@
       <div class="quick-card">
         <div class="quick-card-header">
           <span class="quick-card-title" data-i18n="quickTitle">Экспресс-запрос ставки</span>
-          <span class="sla-tag mono">SLA 2H</span>
+          <span class="sla-tag mono">MAILTO</span>
         </div>
         <form id="heroQuickForm" onsubmit="handleQuickSubmit(event)">
           <div class="form-group">
@@ -1344,10 +1061,13 @@
             <input type="text" id="hqWeight" required data-i18n-placeholder="hqWeightPh" placeholder="18 500 кг, оборудование (код ТН ВЭД)" />
           </div>
           <div class="form-group">
-            <label for="hqContact" data-i18n="hqContactLabel">Корпоративный Email или телефон</label>
+            <label for="hqContact" data-i18n="hqContactLabel">Контакт для ответа (Email или телефон)</label>
             <input type="text" id="hqContact" required data-i18n-placeholder="hqContactPh" placeholder="name@company.ru / +7..." />
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="hqSubmitBtn">Получить расчет ставки</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="hqSubmitBtn">Открыть письмо с запросом</button>
+          <p class="form-disclaimer" data-i18n="formNotice">
+            Данные не сохраняются на сайте: кнопка открывает черновик письма на logistics@bossexpress-cargo.ru в вашем почтовом клиенте.
+          </p>
         </form>
       </div>
     </div>
@@ -1435,7 +1155,7 @@
         <div>
           <h4 data-i18n="currBannerTitle">Гибкие мультивалютные расчеты и прозрачный документооборот</h4>
           <p data-i18n="currBannerDesc">
-            Работаем по безналичным договорам с юридическими лицами РФ (оплата в RUB с закрывающими документами) и поддерживаем расчеты с зарубежными отправителями и агентами в иностранной валюте.
+            Информационный ориентир по поддерживаемым схемам расчетов для B2B-поставок и агентских запросов.
           </p>
         </div>
         <div class="currency-pills mono">
@@ -1598,11 +1318,11 @@
                 Китай — Восточный → Москва • Море + ЖД • 40'HC • ~26–32 дн.
               </div>
               <p class="calc-note" data-i18n="cDisclaimer">
-                Индикативный расчет. Финальная котировка зависит от даты готовности груза, веса брутто и условий Инкотермс. Оплата возможна в RUB, CNY, USD, EUR или AED.
+                Индикативный расчет. Финальная котировка зависит от даты готовности груза, веса брутто и условий Инкотермс.
               </p>
             </div>
             <button type="button" class="btn btn-primary" style="width:100%;" onclick="transferCalcToRfq()" data-i18n="cTransferBtn">
-              Зафиксировать расчет в заявке
+              Перенести расчет в письмо RFQ
             </button>
           </div>
         </div>
@@ -1640,9 +1360,7 @@
               <th data-i18n="thRate">Ориентир 40'HC / FTL</th>
             </tr>
           </thead>
-          <tbody id="corridorsTbody">
-            <!-- Rendered by JS -->
-          </tbody>
+          <tbody id="corridorsTbody"></tbody>
         </table>
       </div>
     </div>
@@ -1655,13 +1373,13 @@
         <div class="eyebrow" data-i18n="rfqEyebrow">КОММЕРЧЕСКИЙ ОТДЕЛ</div>
         <h2 data-i18n="rfqTitle">Запрос коммерческого предложения (RFQ)</h2>
         <p class="section-lead" style="margin-bottom:28px;" data-i18n="rfqLead">
-          Направьте параметры вашей партии — специалист подготовит детальный расчет с разбивкой по плечам перевозки и терминальным расходам.
+          Форма не сохраняет данные на сервере — при отправке формируется письмо на почту операционного деска.
         </p>
 
         <div class="contact-card">
           <div class="contact-item">
-            <div class="contact-label" data-i18n="cntLegalLabel">Юридическое лицо</div>
-            <div class="contact-val">BOSS EXPRESS LLC / ООО «БОССЭКСПРЕСС»</div>
+            <div class="contact-label" data-i18n="cntLegalLabel">Проект / Статус</div>
+            <div class="contact-val" data-i18n="cntLegalVal">BOSS EXPRESS (информационная витрина)</div>
           </div>
           <div class="contact-item">
             <div class="contact-label" data-i18n="cntEmailLabel">Единый отдел котировок и логистики</div>
@@ -1686,11 +1404,11 @@
         <form id="mainRfqForm" onsubmit="handleMainRfqSubmit(event)">
           <div class="form-row-2">
             <div class="form-group">
-              <label for="rfqCompany" data-i18n="fCompanyLabel">Компания / ИНН</label>
-              <input type="text" id="rfqCompany" required data-i18n-placeholder="fCompanyPh" placeholder="ООО «Вектор Импорт»" />
+              <label for="rfqCompany" data-i18n="fCompanyLabel">Компания / Контакт</label>
+              <input type="text" id="rfqCompany" required data-i18n-placeholder="fCompanyPh" placeholder="Название компании" />
             </div>
             <div class="form-group">
-              <label for="rfqEmail" data-i18n="fEmailLabel">Корпоративный Email</label>
+              <label for="rfqEmail" data-i18n="fEmailLabel">Обратный Email</label>
               <input type="email" id="rfqEmail" required data-i18n-placeholder="fEmailPh" placeholder="logistics@company.ru" />
             </div>
           </div>
@@ -1724,11 +1442,11 @@
             <div class="form-group">
               <label for="rfqPayCurrency" data-i18n="fPayCurrLabel">Предпочтительная валюта оплаты</label>
               <select id="rfqPayCurrency">
-                <option value="RUB (Безналичный расчет РФ)" data-i18n="payRub">RUB ₽ (Договор с юрлицом РФ)</option>
-                <option value="CNY (Китайский юань)" data-i18n="payCny">CNY ¥ (Китайский юань)</option>
-                <option value="USD (Доллар США)" data-i18n="payUsd">USD $ (Доллар США)</option>
-                <option value="EUR (Евро)" data-i18n="payEur">EUR € (Евро)</option>
-                <option value="AED (Дирхам ОАЭ)" data-i18n="payAed">AED د.إ (Дирхам ОАЭ)</option>
+                <option value="RUB" data-i18n="payRub">RUB ₽</option>
+                <option value="CNY" data-i18n="payCny">CNY ¥ (Китайский юань)</option>
+                <option value="USD" data-i18n="payUsd">USD $ (Доллар США)</option>
+                <option value="EUR" data-i18n="payEur">EUR € (Евро)</option>
+                <option value="AED" data-i18n="payAed">AED د.إ (Дирхам ОАЭ)</option>
               </select>
             </div>
           </div>
@@ -1738,7 +1456,10 @@
             <textarea id="rfqDetails" rows="4" required data-i18n-placeholder="fDetailsPh" placeholder="Укажите характер груза, вес брутто (кг), количество мест, класс опасности (если есть) и плановую дату готовности..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%;" id="rfqSubmitBtn" data-i18n="fSubmitBtn">Отправить заявку в работу</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="rfqSubmitBtn" data-i18n="fSubmitBtn">Сформировать письмо RFQ</button>
+          <p class="form-disclaimer" data-i18n="formNotice">
+            Данные не сохраняются на сайте: кнопка открывает черновик письма на logistics@bossexpress-cargo.ru в вашем почтовом клиенте.
+          </p>
         </form>
       </div>
     </div>
@@ -1749,236 +1470,25 @@
     <div class="container">
       <div class="footer-inner">
         <div>
-          <div style="font-weight:700;font-size:17px;color:#FFFFFF;letter-spacing:0.04em;margin-bottom:6px;">BOSS EXPRESS LLC</div>
-          <div style="max-width:440px;color:#94A3B8;" data-i18n="footerDesc">
-            Международная транспортно-экспедиторская компания. Контейнерные, железнодорожные и автомобильные грузоперевозки из Азии, Ближнего Востока и Европы.
+          <div style="font-weight:700;font-size:17px;color:#FFFFFF;letter-spacing:0.04em;margin-bottom:6px;">BOSS EXPRESS</div>
+          <div style="max-width:520px;color:#94A3B8;" data-i18n="footerDesc">
+            Информационная витрина по международным контейнерным, железнодорожным и автомобильным перевозкам. Данные не сохраняются в базах на сайте, сторонние счетчики и рекламные cookies не используются (localStorage хранит только выбранный язык RU/EN). Материалы не являются публичной офертой.
           </div>
         </div>
         <div>
           <div style="font-weight:600;color:#FFFFFF;margin-bottom:6px;" data-i18n="footerContactTitle">Операционный контакт</div>
           <div><a href="mailto:logistics@bossexpress-cargo.ru" class="mono" style="color:#FDBA74;text-decoration:none;">logistics@bossexpress-cargo.ru</a></div>
-          <div style="margin-top:6px;"><button type="button" class="copy-badge" onclick="openPortal()" data-i18n="navPortal">Личный кабинет клиента</button></div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 BOSS EXPRESS LLC (ООО «БОССЭКСПРЕСС»). <span data-i18n="footerRights">Все права защищены.</span></span>
+        <span>© 2026 BOSS EXPRESS. <span data-i18n="footerRights">Информационный ресурс.</span></span>
         <span class="mono">bossexpress-cargo.ru</span>
       </div>
     </div>
   </footer>
 
-  <!-- CLIENT & ADMIN PORTAL MODAL -->
-  <div class="portal-overlay" id="portalOverlay">
-    <div class="portal-modal">
-      <div class="portal-header">
-        <div class="portal-title-group">
-          <span style="font-weight:700;font-size:16px;letter-spacing:0.03em;">BOSS EXPRESS</span>
-          <span class="portal-badge" data-i18n="portalBadge">CLIENT PORTAL</span>
-        </div>
-        <button type="button" class="portal-close" onclick="closePortal()" aria-label="Close">×</button>
-      </div>
-
-      <!-- Auth View -->
-      <div id="portalAuthView">
-        <div class="auth-box">
-          <h3 style="margin-bottom:6px;color:var(--navy-900);" data-i18n="authTitle">Вход в личный кабинет</h3>
-          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;" data-i18n="authSub">
-            Отслеживание контейнеров, статусы таможенного оформления, счета и закрывающие документы.
-          </p>
-
-          <div class="auth-tabs">
-            <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')" data-i18n="authTabLogin">Вход</button>
-            <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthMode('signup')" data-i18n="authTabSignup">Регистрация</button>
-          </div>
-
-          <div id="authAlert" class="alert-msg"></div>
-
-          <form onsubmit="handleAuthSubmit(event)">
-            <div class="form-group">
-              <label for="authEmail">Email</label>
-              <input type="email" id="authEmail" required placeholder="name@company.ru" />
-            </div>
-            <div class="form-group">
-              <label for="authPassword" data-i18n="authPassLabel">Пароль</label>
-              <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" />
-            </div>
-            <button type="submit" class="btn btn-navy" style="width:100%;" id="authSubmitBtn" data-i18n="authBtnLogin">Войти в кабинет</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- Authenticated Workspace View -->
-      <div id="portalWorkspaceView" style="display:none;" class="portal-body">
-        <div class="portal-toolbar">
-          <div>
-            <div style="font-size:12px;color:var(--text-muted);" data-i18n="pLoggedAs">Вы вошли как:</div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong class="mono" id="userEmailDisplay" style="color:var(--navy-900);"></strong>
-              <span id="adminRoleTag" class="sla-tag mono" style="display:none;">ADMIN • DISPATCHER</span>
-            </div>
-          </div>
-
-          <div class="portal-nav-tabs">
-            <button type="button" class="p-tab active" id="pTabShipments" onclick="switchPortalTab('shipments')" data-i18n="pTabShipments">Мои перевозки</button>
-            <button type="button" class="p-tab" id="pTabNewOrder" onclick="switchPortalTab('newOrder')" data-i18n="pTabNewOrder">+ Новая заявка</button>
-            <button type="button" class="p-tab" id="pTabRfqList" style="display:none;" onclick="switchPortalTab('rfqList')" data-i18n="pTabRfqList">Входящие RFQ (Админ)</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="handleLogout()" data-i18n="pLogout">Выйти</button>
-          </div>
-        </div>
-
-        <div id="portalMsg" class="alert-msg"></div>
-
-        <!-- Tab 1: Shipments & Admin Create/Edit -->
-        <div id="viewShipments">
-          <!-- Admin Create Shipment Form -->
-          <div id="adminCreateBox" class="admin-panel-card" style="display:none;">
-            <h4 style="color:var(--navy-900);margin-bottom:12px;" data-i18n="admCreateTitle">Панель диспетчера: Добавить отгрузку клиенту</h4>
-            <form onsubmit="handleAdminCreateShipment(event)">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label data-i18n="admClientEmail">Email клиента (владельца груза)</label>
-                  <input type="email" id="admClientEmail" required placeholder="client@company.ru" />
-                </div>
-                <div class="form-group">
-                  <label data-i18n="admTrackNo">Номер букинга / заявки</label>
-                  <input type="text" id="admTrackNo" required placeholder="BE-2026-104" />
-                </div>
-              </div>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label data-i18n="admRoute">Маршрут</label>
-                  <input type="text" id="admRoute" required placeholder="Ningbo → Moscow (Vorsino)" />
-                </div>
-                <div class="form-group">
-                  <label data-i18n="admContainer">Номер контейнера / ТС</label>
-                  <input type="text" id="admContainer" placeholder="MSKU9048210 / 40'HC" />
-                </div>
-              </div>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label data-i18n="admStatus">Текущий статус</label>
-                  <select id="admStatus">
-                    <option value="Booking">Booking (Букирование)</option>
-                    <option value="At Port / Station">At Port / Station (В порту / на станции)</option>
-                    <option value="In Transit">In Transit (В пути)</option>
-                    <option value="Customs Clearance">Customs Clearance (Таможня)</option>
-                    <option value="Delivered">Delivered (Доставлен)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label data-i18n="admEta">Плановая дата прибытия (ETA)</label>
-                  <input type="date" id="admEta" />
-                </div>
-              </div>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label data-i18n="admDocName">Название документа (опционально)</label>
-                  <input type="text" id="admDocName" placeholder="Bill of Lading / Invoice PDF" />
-                </div>
-                <div class="form-group">
-                  <label data-i18n="admDocUrl">Ссылка на файл (Google Drive / PDF URL)</label>
-                  <input type="url" id="admDocUrl" placeholder="https://..." />
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm" data-i18n="admCreateBtn">Создать отгрузку в базе</button>
-            </form>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="pThTrack">Букинг №</th>
-                  <th data-i18n="pThRoute">Маршрут, контейнер и трекинг</th>
-                  <th data-i18n="pThStatus">Статус перевозки</th>
-                  <th data-i18n="pThEta">ETA</th>
-                  <th data-i18n="pThDocs">Документы</th>
-                  <th id="pThAdminCol" style="display:none;" data-i18n="pThManage">Управление</th>
-                </tr>
-              </thead>
-              <tbody id="shipmentsTbody">
-                <tr><td colspan="6" style="text-align:center;color:var(--text-muted);" data-i18n="pLoading">Загрузка данных...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Tab 2: Client Create New Order inside Portal -->
-        <div id="viewNewOrder" style="display:none;max-width:680px;">
-          <h4 style="color:var(--navy-900);margin-bottom:14px;" data-i18n="pNewOrderTitle">Оформить новую заявку на перевозку</h4>
-          <form onsubmit="handlePortalOrderSubmit(event)">
-            <div class="form-row-2">
-              <div class="form-group">
-                <label data-i18n="fCompanyLabel">Компания / ИНН</label>
-                <input type="text" id="pOrderCompany" required placeholder="ООО «Компания»" />
-              </div>
-              <div class="form-group">
-                <label data-i18n="fRouteLabel">Маршрут (Откуда → Куда)</label>
-                <input type="text" id="pOrderRoute" required placeholder="Шэньчжэнь → Москва" />
-              </div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label data-i18n="fEquipLabel">Оборудование / Объем</label>
-                <select id="pOrderEquip">
-                  <option value="40'HC Container" data-i18n="opt40hc">40'HC Контейнер</option>
-                  <option value="20'DC Container" data-i18n="opt20dc">20'DC Контейнер</option>
-                  <option value="LCL Consolidation" data-i18n="optLcl">Сборный груз (LCL)</option>
-                  <option value="FTL Truck" data-i18n="optFtl">Автофура (FTL 20т / 82–90 м³)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label data-i18n="fPayCurrLabel">Предпочтительная валюта оплаты</label>
-                <select id="pOrderCurr">
-                  <option value="RUB">RUB ₽</option>
-                  <option value="CNY">CNY ¥</option>
-                  <option value="USD">USD $</option>
-                  <option value="EUR">EUR €</option>
-                  <option value="AED">AED د.إ</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label data-i18n="fDetailsLabel">Описание груза, вес брутто, код ТН ВЭД</label>
-              <textarea id="pOrderDetails" rows="3" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" data-i18n="pOrderBtn">Отправить заявку менеджеру</button>
-          </form>
-        </div>
-
-        <!-- Tab 3: Admin View All Incoming RFQ -->
-        <div id="viewRfqList" style="display:none;">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="rThDate">Дата</th>
-                  <th data-i18n="rThClient">Компания / Email</th>
-                  <th data-i18n="rThRoute">Маршрут и тип</th>
-                  <th data-i18n="rThCurr">Валюта</th>
-                  <th data-i18n="rThDetails">Параметры груза</th>
-                </tr>
-              </thead>
-              <tbody id="adminRfqTbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
   <script>
-    // ==========================================
-    // 1. SUPABASE INITIALIZATION
-    // ==========================================
-    const SUPABASE_URL = 'https://rqvyuvhdvqblmnrvezid.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_Q2lnMdTqm-hi2u-KqzNDgg_ZeOJF_nI';
     const ADMIN_EMAIL = 'logistics@bossexpress-cargo.ru';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let currentUser = null;
-    let authMode = 'login';
 
     function detectInitialLang() {
       try {
@@ -1990,16 +1500,14 @@
         ? navigator.languages
         : [navigator.language || 'en'];
 
-      const isRussian = candidates.some(locale =>
-        typeof locale === 'string' && locale.toLowerCase().startsWith('ru')
-      );
-      return isRussian ? 'ru' : 'en';
+      return candidates.some(locale => typeof locale === 'string' && locale.toLowerCase().startsWith('ru'))
+        ? 'ru'
+        : 'en';
     }
 
     let currentLang = detectInitialLang();
     let currentCurrency = 'USD';
 
-    // Indicative FX rates relative to 1 USD
     const fxRates = {
       USD: { rate: 1, symbol: '$', position: 'before' },
       CNY: { rate: 7.25, symbol: '¥', position: 'before' },
@@ -2014,25 +1522,6 @@
       return cfg.position === 'before' ? `${cfg.symbol}${formatted}` : `${formatted}${cfg.symbol}`;
     }
 
-    // ==========================================
-    // 2. TRANSLATIONS & TIMELINE CONFIG (RU / EN)
-    // ==========================================
-    const TIMELINE_STAGES = [
-      { key: 'Booking', ru: 'Букинг', en: 'Booking' },
-      { key: 'At Port / Station', ru: 'Терминал', en: 'Terminal' },
-      { key: 'In Transit', ru: 'В пути', en: 'In Transit' },
-      { key: 'Customs Clearance', ru: 'Таможня', en: 'Customs' },
-      { key: 'Delivered', ru: 'Доставлен', en: 'Delivered' }
-    ];
-
-    const STATUS_LABELS = {
-      'Booking': { ru: 'Букирование', en: 'Booking Confirmed' },
-      'At Port / Station': { ru: 'В порту / на станции', en: 'At Port / Station' },
-      'In Transit': { ru: 'В пути', en: 'In Transit' },
-      'Customs Clearance': { ru: 'Таможенное оформление', en: 'Customs Clearance' },
-      'Delivered': { ru: 'Доставлен', en: 'Delivered' }
-    };
-
     const i18n = {
       ru: {
         topStatus: 'Операционный деск Москва: 09:00–19:00 (MSK / UTC+3)',
@@ -2043,13 +1532,12 @@
         navCalc: 'Калькулятор',
         navCorridors: 'Коридоры',
         navContact: 'Контакты и RFQ',
-        navPortal: 'Личный кабинет',
-        navPortalActive: 'Кабинет (Активен)',
-        heroEyebrow: 'МЕЖДУНАРОДНАЯ ЭКСПЕДИТОРСКАЯ КОМПАНИЯ',
+        navEmailCta: 'Написать на почту',
+        heroEyebrow: 'МЕЖДУНАРОДНАЯ ЭКСПЕДИТОРСКАЯ ВИТРИНА',
         heroTitle: 'Мультимодальная контейнерная и наземная логистика для B2B-поставок',
         heroDesc: 'Организуем морские (FCL/LCL), железнодорожные и автомобильные перевозки из Китая, Турции, ОАЭ, Индии, Юго-Восточной Азии и Европы в Россию с таможенным оформлением и прозрачными мультивалютными расчетами.',
         heroCtaCalc: 'Рассчитать стоимость',
-        heroCtaPortal: 'Отследить груз в кабинете',
+        heroCtaMail: 'Запросить по email',
         metric1: 'Международных торговых регионов',
         metric2: 'Валют расчетов (RUB, CNY, USD, EUR, AED)',
         metric3: 'Расчет ставки по запросу RFQ',
@@ -2063,9 +1551,10 @@
         optFtl: 'Автофура (FTL 20т / 82–90 м³)',
         hqWeightLabel: 'Вес брутто / Объем / Наименование',
         hqWeightPh: '18 500 кг, оборудование (код ТН ВЭД)',
-        hqContactLabel: 'Корпоративный Email или телефон',
+        hqContactLabel: 'Контакт для ответа (Email или телефон)',
         hqContactPh: 'name@company.ru / +7...',
-        hqSubmitBtn: 'Получить расчет ставки',
+        hqSubmitBtn: 'Открыть письмо с запросом',
+        formNotice: 'Данные не сохраняются на сайте: кнопка открывает черновик письма на logistics@bossexpress-cargo.ru в вашем почтовом клиенте.',
         srvEyebrow: 'КОМПЕТЕНЦИИ',
         srvTitle: 'Ключевые экспедиторские сервисы',
         srvLead: 'Проектируем оптимальные цепочки поставок на базе морского, железнодорожного и автомобильного транспорта под ваш бюджет и сроки контракта.',
@@ -2086,7 +1575,7 @@
         srv4Tag: 'Импорт / Экспорт / ВТТ',
         srv4Time: '1–2 рабочих дня',
         currBannerTitle: 'Гибкие мультивалютные расчеты и прозрачный документооборот',
-        currBannerDesc: 'Работаем по безналичным договорам с юридическими лицами РФ (оплата в RUB с закрывающими документами) и поддерживаем расчеты с зарубежными отправителями и агентами в иностранной валюте.',
+        currBannerDesc: 'Информационный ориентир по поддерживаемым схемам расчетов для B2B-поставок и агентских запросов.',
         regEyebrow: 'ГЕОГРАФИЯ ПОСТАВОК',
         regTitle: 'Международные направления работы',
         regLead: 'Агентская сеть в ключевых экспортных хабах позволяет забирать груз на условиях EXW/FCA со склада поставщика и контролировать погрузку.',
@@ -2138,8 +1627,8 @@
         eqLcl: 'LCL (Сборный груз, до 10 м³)',
         eqFtl: 'FTL (Еврофура 82–90 м³)',
         cEstLabel: 'ОРИЕНТИРОВОЧНАЯ СТАВКА',
-        cDisclaimer: 'Индикативный расчет. Финальная котировка зависит от даты готовности груза, веса брутто и условий Инкотермс. Оплата возможна в RUB, CNY, USD, EUR или AED.',
-        cTransferBtn: 'Зафиксировать расчет в заявке',
+        cDisclaimer: 'Индикативный расчет. Финальная котировка зависит от даты готовности груза, веса брутто и условий Инкотермс.',
+        cTransferBtn: 'Перенести расчет в письмо RFQ',
         corEyebrow: 'СВОДКА НАПРАВЛЕНИЙ',
         corTitle: 'Основные торговые коридоры и сроки',
         corCurrLabel: 'Валюта в таблице:',
@@ -2150,17 +1639,18 @@
         thRate: "Ориентир 40'HC / FTL",
         rfqEyebrow: 'КОММЕРЧЕСКИЙ ОТДЕЛ',
         rfqTitle: 'Запрос коммерческого предложения (RFQ)',
-        rfqLead: 'Направьте параметры вашей партии — специалист подготовит детальный расчет с разбивкой по плечам перевозки и терминальным расходам.',
-        cntLegalLabel: 'Юридическое лицо',
+        rfqLead: 'Форма не сохраняет данные на сервере — при отправке формируется письмо на почту операционного деска.',
+        cntLegalLabel: 'Проект / Статус',
+        cntLegalVal: 'BOSS EXPRESS (информационная витрина)',
         cntEmailLabel: 'Единый отдел котировок и логистики',
         copyBtn: 'Скопировать',
         copiedBtn: 'Скопировано!',
         cntHoursLabel: 'Режим работы операционного офиса',
         cntHoursVal: 'Москва, Пн–Пт 09:00–19:00 (MSK / UTC+3)',
         cntPayLabel: 'Валюты контрактов и взаиморасчетов',
-        fCompanyLabel: 'Компания / ИНН',
-        fCompanyPh: 'ООО «Вектор Импорт»',
-        fEmailLabel: 'Корпоративный Email',
+        fCompanyLabel: 'Компания / Контакт',
+        fCompanyPh: 'Название компании',
+        fEmailLabel: 'Обратный Email',
         fEmailPh: 'logistics@company.ru',
         fRouteLabel: 'Маршрут (Откуда → Куда)',
         fRoutePh: 'Шанхай → Москва (Ворсино)',
@@ -2171,56 +1661,18 @@
         incExw: 'EXW / FCA (забор со склада отправителя)',
         incFreight: 'Только фрахт до станции / порта РФ',
         fPayCurrLabel: 'Предпочтительная валюта оплаты',
-        payRub: 'RUB ₽ (Договор с юрлицом РФ)',
+        payRub: 'RUB ₽',
         payCny: 'CNY ¥ (Китайский юань)',
         payUsd: 'USD $ (Доллар США)',
         payEur: 'EUR € (Евро)',
         payAed: 'AED د.إ (Дирхам ОАЭ)',
         fDetailsLabel: 'Описание груза, вес брутто, код ТН ВЭД и комментарий',
         fDetailsPh: 'Укажите характер груза, вес брутто (кг), количество мест, класс опасности (если есть) и плановую дату готовности...',
-        fSubmitBtn: 'Отправить заявку в работу',
-        rfqSuccessMsg: 'Заявка успешно зарегистрирована в системе и подготовлена к отправке на logistics@bossexpress-cargo.ru.',
-        footerDesc: 'Международная транспортно-экспедиторская компания. Контейнерные, железнодорожные и автомобильные грузоперевозки из Азии, Ближнего Востока и Европы.',
+        fSubmitBtn: 'Сформировать письмо RFQ',
+        rfqMailtoMsg: 'Открыт черновик письма на logistics@bossexpress-cargo.ru. Данные на сайте не сохранялись.',
+        footerDesc: 'Информационная витрина по международным контейнерным, железнодорожным и автомобильным перевозкам. Данные не сохраняются в базах на сайте, сторонние счетчики и рекламные cookies не используются (localStorage хранит только выбранный язык RU/EN). Материалы не являются публичной офертой.',
         footerContactTitle: 'Операционный контакт',
-        footerRights: 'Все права защищены.',
-        portalBadge: 'ЛИЧНЫЙ КАБИНЕТ',
-        authTitle: 'Вход в личный кабинет',
-        authSub: 'Отслеживание контейнеров, статусы таможенного оформления, счета и закрывающие документы.',
-        authTabLogin: 'Вход',
-        authTabSignup: 'Регистрация',
-        authPassLabel: 'Пароль',
-        authBtnLogin: 'Войти в кабинет',
-        authBtnSignup: 'Создать аккаунт клиента',
-        pLoggedAs: 'Вы вошли как:',
-        pTabShipments: 'Мои перевозки',
-        pTabNewOrder: '+ Новая заявка',
-        pTabRfqList: 'Входящие RFQ (Админ)',
-        pLogout: 'Выйти',
-        admCreateTitle: 'Панель диспетчера: Добавить отгрузку клиенту',
-        admClientEmail: 'Email клиента (владельца груза)',
-        admTrackNo: 'Номер букинга / заявки',
-        admRoute: 'Маршрут',
-        admContainer: 'Номер контейнера / ТС',
-        admStatus: 'Текущий статус',
-        admEta: 'Плановая дата прибытия (ETA)',
-        admDocName: 'Название документа (опционально)',
-        admDocUrl: 'Ссылка на файл (Google Drive / PDF URL)',
-        admCreateBtn: 'Создать отгрузку в базе',
-        pThTrack: 'Букинг №',
-        pThRoute: 'Маршрут, контейнер и трекинг',
-        pThStatus: 'Статус перевозки',
-        pThEta: 'ETA',
-        pThDocs: 'Документы',
-        pThManage: 'Управление',
-        pLoading: 'Загрузка данных...',
-        pNoShipments: 'Активных отгрузок пока нет. Оформите заявку во вкладке «+ Новая заявка» или свяжитесь с менеджером.',
-        pNewOrderTitle: 'Оформить новую заявку на перевозку',
-        pOrderBtn: 'Отправить заявку менеджеру',
-        rThDate: 'Дата',
-        rThClient: 'Компания / Email',
-        rThRoute: 'Маршрут и тип',
-        rThCurr: 'Валюта',
-        rThDetails: 'Параметры груза'
+        footerRights: 'Информационный ресурс.'
       },
       en: {
         topStatus: 'Moscow Operations Desk: 09:00–19:00 (MSK / UTC+3)',
@@ -2231,13 +1683,12 @@
         navCalc: 'Calculator',
         navCorridors: 'Corridors',
         navContact: 'Contacts & RFQ',
-        navPortal: 'Client Portal',
-        navPortalActive: 'Portal (Active)',
-        heroEyebrow: 'INTERNATIONAL FREIGHT FORWARDING COMPANY',
+        navEmailCta: 'Email Desk',
+        heroEyebrow: 'INTERNATIONAL FREIGHT SHOWCASE',
         heroTitle: 'Multimodal Container & Overland Logistics for B2B Supply Chains',
-        heroDesc: 'We engineer Sea (FCL/LCL), Rail, and Road freight solutions from China, Turkey, UAE, India, Southeast Asia, and Europe to Russia with full customs brokerage and transparent multi-currency settlements.',
+        heroDesc: 'We outline Sea (FCL/LCL), Rail, and Road freight solutions from China, Turkey, UAE, India, Southeast Asia, and Europe to Russia with indicative multi-currency estimates.',
         heroCtaCalc: 'Calculate Freight Rate',
-        heroCtaPortal: 'Track Cargo in Portal',
+        heroCtaMail: 'Request via Email',
         metric1: 'Global trade regions covered',
         metric2: 'Settlement currencies (RUB, CNY, USD, EUR, AED)',
         metric3: 'Standard RFQ quotation turnaround',
@@ -2251,12 +1702,13 @@
         optFtl: 'FTL Truck (20t / 82–90 CBM)',
         hqWeightLabel: 'Gross Weight / Volume / Commodity',
         hqWeightPh: '18,500 kg, machinery (HS Code)',
-        hqContactLabel: 'Corporate Email or Phone',
+        hqContactLabel: 'Reply Contact (Email or Phone)',
         hqContactPh: 'name@company.com / +1...',
-        hqSubmitBtn: 'Request Freight Quote',
+        hqSubmitBtn: 'Compose RFQ Email',
+        formNotice: 'No data is stored on this site: the button opens an email draft to logistics@bossexpress-cargo.ru in your mail client.',
         srvEyebrow: 'CORE CAPABILITIES',
         srvTitle: 'Freight Forwarding Services',
-        srvLead: 'We design resilient supply chains combining Ocean, Block Train Rail, and Cross-Border Trucking tailored to your budget and contract lead times.',
+        srvLead: 'Indicative routing options combining Ocean, Block Train Rail, and Cross-Border Trucking.',
         srv1Title: 'Sea Container Freight (FCL / LCL)',
         srv1Desc: 'Weekly sailings from major hubs in China (Ningbo, Shanghai, Shenzhen, Qingdao), Turkey (Istanbul, Mersin), UAE (Jebel Ali), and India (Nhava Sheva) via Vladivostok, Vostochny, Novorossiysk, and St. Petersburg.',
         srv1Tag: "20'DC / 40'HC / LCL",
@@ -2270,14 +1722,14 @@
         srv3Tag: 'Door-to-Door Russia',
         srv3Time: '14–22 days',
         srv4Title: 'Customs Clearance & Trade Compliance',
-        srv4Desc: 'HS code classification, pre-shipment document audit, electronic customs declaration filing, certification support, and complete accounting documentation.',
+        srv4Desc: 'HS code classification, pre-shipment document audit, electronic customs declaration filing, certification support, and accounting documentation.',
         srv4Tag: 'Import / Export / Transit',
         srv4Time: '1–2 business days',
-        currBannerTitle: 'Flexible Multi-Currency Settlements & Compliant Documentation',
-        currBannerDesc: 'We operate under formal contracts with Russian legal entities (settlements in RUB with full statutory closing docs) as well as international cross-border settlements with overseas shippers and agents.',
+        currBannerTitle: 'Flexible Multi-Currency Settlements',
+        currBannerDesc: 'Informational overview of supported settlement currencies for B2B inquiries.',
         regEyebrow: 'GLOBAL COVERAGE',
         regTitle: 'International Trade Corridors',
-        regLead: 'Our local partner network in key export hubs handles EXW/FCA factory pickups, loading supervision, and export clearance.',
+        regLead: 'Key export hubs and routing options for EXW/FCA pickups and loading supervision.',
         reg1Name: 'China (PRC)',
         reg1Ports: 'Shanghai, Ningbo, Shenzhen, Guangzhou, Qingdao, Tianjin, Yiwu',
         reg1Modes: 'Sea + Rail • Direct Block Train • Direct FTL Truck',
@@ -2298,7 +1750,7 @@
         reg6Modes: 'Cross-border FTL/LTL Trucking • Container Service',
         calcEyebrow: 'ONLINE BUDGET ESTIMATOR',
         calcTitle: 'Interactive Freight Rate Calculator',
-        calcLead: 'Select origin region, transport mode, container equipment, and display currency to get an indicative freight estimate.',
+        calcLead: 'Select origin region, transport mode, container equipment, and display currency for an indicative freight estimate.',
         calcBarTitle: 'Multimodal Shipment Parameters',
         calcCurrLabel: 'Display currency:',
         cOriginLabel: 'Origin Region / Port',
@@ -2326,8 +1778,8 @@
         eqLcl: 'LCL (Consolidation up to 10 CBM)',
         eqFtl: 'FTL (Standard Truck 82–90 CBM)',
         cEstLabel: 'INDICATIVE FREIGHT RATE',
-        cDisclaimer: 'Indicative estimate only. Final quotation depends on cargo readiness date, gross weight, and Incoterms. Settlements available in RUB, CNY, USD, EUR, or AED.',
-        cTransferBtn: 'Transfer Estimate to RFQ Form',
+        cDisclaimer: 'Indicative estimate only. Final quotation depends on cargo readiness date, gross weight, and Incoterms.',
+        cTransferBtn: 'Transfer Estimate to RFQ Email',
         corEyebrow: 'CORRIDOR BENCHMARKS',
         corTitle: 'Key Trade Corridors & Transit Times',
         corCurrLabel: 'Table currency:',
@@ -2338,17 +1790,18 @@
         thRate: "Indicative 40'HC / FTL",
         rfqEyebrow: 'COMMERCIAL DESK',
         rfqTitle: 'Request for Quotation (RFQ)',
-        rfqLead: 'Submit your cargo specifications — our freight specialist will prepare an itemized quote covering freight legs and terminal handling.',
-        cntLegalLabel: 'Legal Entity',
+        rfqLead: 'No data is stored on the website — submitting opens an email draft to the operations desk.',
+        cntLegalLabel: 'Project / Status',
+        cntLegalVal: 'BOSS EXPRESS (informational showcase)',
         cntEmailLabel: 'Centralized Pricing & Operations Desk',
         copyBtn: 'Copy',
         copiedBtn: 'Copied!',
         cntHoursLabel: 'Operations Desk Hours',
         cntHoursVal: 'Moscow, Mon–Fri 09:00–19:00 (MSK / UTC+3)',
         cntPayLabel: 'Contract & Settlement Currencies',
-        fCompanyLabel: 'Company Name / Tax ID',
-        fCompanyPh: 'Global Trade Ltd.',
-        fEmailLabel: 'Corporate Email',
+        fCompanyLabel: 'Company / Contact',
+        fCompanyPh: 'Company name',
+        fEmailLabel: 'Reply Email',
         fEmailPh: 'logistics@company.com',
         fRouteLabel: 'Route (Origin → Destination)',
         fRoutePh: 'Shanghai → Moscow (Vorsino)',
@@ -2359,126 +1812,28 @@
         incExw: 'EXW / FCA (Factory Pickup)',
         incFreight: 'Freight Only to RU Port / Rail Hub',
         fPayCurrLabel: 'Preferred Payment Currency',
-        payRub: 'RUB ₽ (Russian Legal Entity Contract)',
+        payRub: 'RUB ₽',
         payCny: 'CNY ¥ (Chinese Yuan)',
         payUsd: 'USD $ (US Dollar)',
         payEur: 'EUR € (Euro)',
         payAed: 'AED د.إ (UAE Dirham)',
         fDetailsLabel: 'Cargo Description, Gross Weight, HS Code & Notes',
         fDetailsPh: 'Specify commodity, gross weight (kg), package count, DG class (if any), and cargo readiness date...',
-        fSubmitBtn: 'Submit RFQ Inquiry',
-        rfqSuccessMsg: 'Your RFQ has been recorded in our system and prepared for dispatch to logistics@bossexpress-cargo.ru.',
-        footerDesc: 'International Freight Forwarding Company. Containerized Sea, Block Train Rail, and Cross-Border Road freight from Asia, Middle East, and Europe.',
+        fSubmitBtn: 'Compose RFQ Email',
+        rfqMailtoMsg: 'Email draft opened for logistics@bossexpress-cargo.ru. Nothing was stored on the website.',
+        footerDesc: 'Informational showcase for container sea, block train rail, and road freight. No data is stored in databases on this site, and no third-party trackers or advertising cookies are used (localStorage stores only the selected RU/EN language). Not a public offer.',
         footerContactTitle: 'Operations Contact',
-        footerRights: 'All rights reserved.',
-        portalBadge: 'CLIENT PORTAL',
-        authTitle: 'Client Portal Sign In',
-        authSub: 'Live container tracking, customs clearance statuses, invoices, and shipping documents.',
-        authTabLogin: 'Sign In',
-        authTabSignup: 'Register',
-        authPassLabel: 'Password',
-        authBtnLogin: 'Sign In to Portal',
-        authBtnSignup: 'Create Client Account',
-        pLoggedAs: 'Signed in as:',
-        pTabShipments: 'My Shipments',
-        pTabNewOrder: '+ New Order',
-        pTabRfqList: 'Incoming RFQs (Admin)',
-        pLogout: 'Sign Out',
-        admCreateTitle: 'Dispatcher Console: Add Shipment for Client',
-        admClientEmail: 'Client Email (Cargo Owner)',
-        admTrackNo: 'Booking / Tracking Number',
-        admRoute: 'Route',
-        admContainer: 'Container / Truck No.',
-        admStatus: 'Current Status',
-        admEta: 'Estimated Arrival (ETA)',
-        admDocName: 'Document Title (optional)',
-        admDocUrl: 'Document Link (Google Drive / PDF URL)',
-        admCreateBtn: 'Create Shipment Record',
-        pThTrack: 'Booking No.',
-        pThRoute: 'Route, Container & Timeline',
-        pThStatus: 'Shipment Status',
-        pThEta: 'ETA',
-        pThDocs: 'Documents',
-        pThManage: 'Manage',
-        pLoading: 'Loading records...',
-        pNoShipments: 'No active shipments found yet. Submit a new booking under "+ New Order" or contact our operations desk.',
-        pNewOrderTitle: 'Submit New Shipment Order',
-        pOrderBtn: 'Submit Order to Operations',
-        rThDate: 'Date',
-        rThClient: 'Company / Email',
-        rThRoute: 'Route & Equipment',
-        rThCurr: 'Currency',
-        rThDetails: 'Cargo Details'
+        footerRights: 'Informational resource.'
       }
     };
 
     const corridorBenchmarks = [
-      {
-        corridorRu: 'Китай → Москва / ЦФО',
-        corridorEn: 'China → Moscow / Central RU',
-        hubsRu: 'Нинбо / Шанхай → Владивосток → Ворсино',
-        hubsEn: 'Ningbo / Shanghai → Vladivostok → Vorsino',
-        modeRu: 'Море + ЖД (Мультимодальный)',
-        modeEn: 'Sea + Rail (Multimodal)',
-        transitRu: '26–32 дня',
-        transitEn: '26–32 days',
-        usdBase: 4350
-      },
-      {
-        corridorRu: 'Китай → Москва (Прямое ЖД)',
-        corridorEn: 'China → Moscow (Direct Rail)',
-        hubsRu: 'Иу / Чэнду / Сучжоу → Забайкальск / Достык',
-        hubsEn: 'Yiwu / Chengdu / Suzhou → Zabaikalsk / Dostyk',
-        modeRu: 'Ускоренный контейнерный поезд',
-        modeEn: 'Express Container Block Train',
-        transitRu: '16–22 дня',
-        transitEn: '16–22 days',
-        usdBase: 5100
-      },
-      {
-        corridorRu: 'Турция → Москва / ЮФО',
-        corridorEn: 'Turkey → Moscow / South RU',
-        hubsRu: 'Стамбул / Мерсин → Новороссийск / Верхний Ларс',
-        hubsEn: 'Istanbul / Mersin → Novorossiysk / Verkhny Lars',
-        modeRu: 'Море + Вывоз / Прямое Авто FTL',
-        modeEn: 'Sea + Drayage / Direct FTL Truck',
-        transitRu: '14–20 дней',
-        transitEn: '14–20 days',
-        usdBase: 3900
-      },
-      {
-        corridorRu: 'ОАЭ → Москва / Санкт-Петербург',
-        corridorEn: 'UAE → Moscow / St. Petersburg',
-        hubsRu: 'Джебель-Али → Новороссийск / Бронка',
-        hubsEn: 'Jebel Ali → Novorossiysk / Bronka',
-        modeRu: 'Морской сервис FCL + Автовывоз',
-        modeEn: 'Ocean FCL + Container Drayage',
-        transitRu: '24–30 дней',
-        transitEn: '24–30 days',
-        usdBase: 4450
-      },
-      {
-        corridorRu: 'Индия → Москва / СЗФО',
-        corridorEn: 'India → Moscow / North-West RU',
-        hubsRu: 'Нава-Шева / Мундра → Новороссийск / СПБ',
-        hubsEn: 'Nhava Sheva / Mundra → Novorossiysk / SPB',
-        modeRu: 'Море + ЖД / Автодоставка',
-        modeEn: 'Sea + Rail / Road Delivery',
-        transitRu: '28–35 дней',
-        transitEn: '28–35 days',
-        usdBase: 4600
-      },
-      {
-        corridorRu: 'Европа → Москва (Транзит)',
-        corridorEn: 'Europe → Moscow (Transit)',
-        hubsRu: 'Вильнюс / Рига / Брест → Москва',
-        hubsEn: 'Vilnius / Riga / Brest → Moscow',
-        modeRu: 'Международная автофура FTL',
-        modeEn: 'Cross-Border FTL Trucking',
-        transitRu: '10–16 дней',
-        transitEn: '10–16 days',
-        usdBase: 4800
-      }
+      { corridorRu: 'Китай → Москва / ЦФО', corridorEn: 'China → Moscow / Central RU', hubsRu: 'Нинбо / Шанхай → Владивосток → Ворсино', hubsEn: 'Ningbo / Shanghai → Vladivostok → Vorsino', modeRu: 'Море + ЖД (Мультимодальный)', modeEn: 'Sea + Rail (Multimodal)', transitRu: '26–32 дня', transitEn: '26–32 days', usdBase: 4350 },
+      { corridorRu: 'Китай → Москва (Прямое ЖД)', corridorEn: 'China → Moscow (Direct Rail)', hubsRu: 'Иу / Чэнду / Сучжоу → Забайкальск / Достык', hubsEn: 'Yiwu / Chengdu / Suzhou → Zabaikalsk / Dostyk', modeRu: 'Ускоренный контейнерный поезд', modeEn: 'Express Container Block Train', transitRu: '16–22 дня', transitEn: '16–22 days', usdBase: 5100 },
+      { corridorRu: 'Турция → Москва / ЮФО', corridorEn: 'Turkey → Moscow / South RU', hubsRu: 'Стамбул / Мерсин → Новороссийск / Верхний Ларс', hubsEn: 'Istanbul / Mersin → Novorossiysk / Verkhny Lars', modeRu: 'Море + Вывоз / Прямое Авто FTL', modeEn: 'Sea + Drayage / Direct FTL Truck', transitRu: '14–20 дней', transitEn: '14–20 days', usdBase: 3900 },
+      { corridorRu: 'ОАЭ → Москва / Санкт-Петербург', corridorEn: 'UAE → Moscow / St. Petersburg', hubsRu: 'Джебель-Али → Новороссийск / Бронка', hubsEn: 'Jebel Ali → Novorossiysk / Bronka', modeRu: 'Морской сервис FCL + Автовывоз', modeEn: 'Ocean FCL + Container Drayage', transitRu: '24–30 дней', transitEn: '24–30 days', usdBase: 4450 },
+      { corridorRu: 'Индия → Москва / СЗФО', corridorEn: 'India → Moscow / North-West RU', hubsRu: 'Нава-Шева / Мундра → Новороссийск / СПБ', hubsEn: 'Nhava Sheva / Mundra → Novorossiysk / SPB', modeRu: 'Море + ЖД / Автодоставка', modeEn: 'Sea + Rail / Road Delivery', transitRu: '28–35 дней', transitEn: '28–35 days', usdBase: 4600 },
+      { corridorRu: 'Европа → Москва (Транзит)', corridorEn: 'Europe → Moscow (Transit)', hubsRu: 'Вильнюс / Рига / Брест → Москва', hubsEn: 'Vilnius / Riga / Brest → Moscow', modeRu: 'Международная автофура FTL', modeEn: 'Cross-Border FTL Trucking', transitRu: '10–16 дней', transitEn: '10–16 days', usdBase: 4800 }
     ];
 
     function renderCorridorsTable() {
@@ -2496,9 +1851,7 @@
 
     function applyLanguage(lang) {
       currentLang = lang;
-      try {
-        localStorage.setItem('be_lang', lang);
-      } catch (_) {}
+      try { localStorage.setItem('be_lang', lang); } catch (_) {}
 
       document.documentElement.lang = lang;
       document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
@@ -2507,32 +1860,18 @@
       const dict = i18n[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
+        if (dict[key]) el.textContent = dict[key];
       });
-
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (dict[key]) {
-          el.setAttribute('placeholder', dict[key]);
-        }
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
       });
-
-      if (currentUser) {
-        document.getElementById('portalHeaderBtn').textContent = dict.navPortalActive;
-      }
 
       renderCorridorsTable();
       recalculate();
-      if (currentUser) {
-        loadShipments();
-      }
     }
 
-    function setLang(lang) {
-      applyLanguage(lang);
-    }
+    function setLang(lang) { applyLanguage(lang); }
 
     function setCurrency(curr) {
       currentCurrency = curr;
@@ -2543,47 +1882,16 @@
       recalculate();
     }
 
-    // ==========================================
-    // 3. FREIGHT CALCULATOR LOGIC
-    // ==========================================
     function recalculate() {
       const origin = document.getElementById('calcOrigin').value;
       const dest = document.getElementById('calcDest').value;
       const mode = document.getElementById('calcMode').value;
       const equip = document.getElementById('calcEquip').value;
 
-      const originBaseUsd = {
-        cn_east: 4200,
-        cn_south: 4350,
-        tr: 3750,
-        ae: 4300,
-        in: 4500,
-        sea: 4650,
-        eu: 4700
-      };
-
-      const destAdderUsd = {
-        msk: 0,
-        spb: 150,
-        ekb: -150,
-        nsk: -250,
-        krd: 100
-      };
-
-      const modeMult = {
-        sea_rail: 1.0,
-        direct_rail: 1.18,
-        sea_only: 0.94,
-        truck: 1.12
-      };
-
-      const equipMult = {
-        '40hc': 1.0,
-        '20dc': 0.72,
-        'lcl': 0.34,
-        'ftl': 1.05
-      };
-
+      const originBaseUsd = { cn_east: 4200, cn_south: 4350, tr: 3750, ae: 4300, in: 4500, sea: 4650, eu: 4700 };
+      const destAdderUsd = { msk: 0, spb: 150, ekb: -150, nsk: -250, krd: 100 };
+      const modeMult = { sea_rail: 1.0, direct_rail: 1.18, sea_only: 0.94, truck: 1.12 };
+      const equipMult = { '40hc': 1.0, '20dc': 0.72, 'lcl': 0.34, 'ftl': 1.05 };
       const transitMap = {
         sea_rail: currentLang === 'ru' ? '26–32 дн.' : '26–32 days',
         direct_rail: currentLang === 'ru' ? '16–22 дн.' : '16–22 days',
@@ -2592,8 +1900,7 @@
       };
 
       const totalUsd = (originBaseUsd[origin] + destAdderUsd[dest]) * modeMult[mode] * equipMult[equip];
-      const formattedPrice = formatMoney(totalUsd);
-      document.getElementById('calcPriceOutput').textContent = formattedPrice;
+      document.getElementById('calcPriceOutput').textContent = formatMoney(totalUsd);
 
       const originText = document.getElementById('calcOrigin').selectedOptions[0].textContent;
       const destText = document.getElementById('calcDest').selectedOptions[0].textContent.split('(')[0].trim();
@@ -2611,19 +1918,16 @@
       const est = document.getElementById('calcPriceOutput').textContent;
 
       document.getElementById('rfqRoute').value = `${originText} → ${destText}`;
-      const prefix = currentLang === 'ru'
+      document.getElementById('rfqDetails').value = currentLang === 'ru'
         ? `Предварительный расчет на сайте: ${est} (${summary}). Прошу подтвердить актуальную ставку:\n`
         : `Website calculator estimate: ${est} (${summary}). Please confirm firm rate:\n`;
-      document.getElementById('rfqDetails').value = prefix;
-
       document.getElementById('rfq').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ==========================================
-    // 4. COPY EMAIL & PUBLIC RFQ SUBMISSION (SUPABASE + MAILTO)
-    // ==========================================
     function copyEmail() {
-      navigator.clipboard.writeText(ADMIN_EMAIL);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ADMIN_EMAIL).catch(() => {});
+      }
       const topBtn = document.getElementById('copyTopEmail');
       const mainBtn = document.getElementById('copyMainEmailBtn');
       topBtn.textContent = '✓';
@@ -2634,21 +1938,12 @@
       }, 2000);
     }
 
-    async function handleQuickSubmit(e) {
+    function handleQuickSubmit(e) {
       e.preventDefault();
       const route = document.getElementById('hqRoute').value;
       const equip = document.getElementById('hqEquip').value;
       const weight = document.getElementById('hqWeight').value;
       const contact = document.getElementById('hqContact').value;
-
-      await sb.from('rfq_requests').insert([{
-        company_name: 'Express Web Inquiry',
-        email: contact,
-        route: route,
-        equipment: equip,
-        cargo_details: weight,
-        payment_currency: currentCurrency
-      }]);
 
       const subject = encodeURIComponent(`Express RFQ: ${route} (${equip})`);
       const body = encodeURIComponent(`Route: ${route}\nEquipment: ${equip}\nCargo & Weight: ${weight}\nContact: ${contact}`);
@@ -2656,7 +1951,7 @@
       e.target.reset();
     }
 
-    async function handleMainRfqSubmit(e) {
+    function handleMainRfqSubmit(e) {
       e.preventDefault();
       const company = document.getElementById('rfqCompany').value;
       const email = document.getElementById('rfqEmail').value;
@@ -2667,334 +1962,18 @@
       const details = document.getElementById('rfqDetails').value;
 
       const alertBox = document.getElementById('rfqAlert');
-
-      const { error } = await sb.from('rfq_requests').insert([{
-        company_name: company,
-        email: email,
-        route: route,
-        equipment: `${equip} | ${inco}`,
-        cargo_details: details,
-        payment_currency: payCurr
-      }]);
-
-      if (error) {
-        alertBox.className = 'alert-msg error';
-        alertBox.textContent = error.message;
-        return;
-      }
-
       alertBox.className = 'alert-msg success';
-      alertBox.textContent = i18n[currentLang].rfqSuccessMsg;
+      alertBox.textContent = i18n[currentLang].rfqMailtoMsg;
 
       const subject = encodeURIComponent(`RFQ [${company}]: ${route}`);
       const body = encodeURIComponent(
-        `Company: ${company}\nEmail: ${email}\nRoute: ${route}\nEquipment: ${equip}\nIncoterms: ${inco}\nPayment Currency: ${payCurr}\n\nDetails:\n${details}`
+        `Company/Contact: ${company}\nReply Email: ${email}\nRoute: ${route}\nEquipment: ${equip}\nIncoterms: ${inco}\nPayment Currency: ${payCurr}\n\nDetails:\n${details}`
       );
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
       e.target.reset();
     }
 
-    // ==========================================
-    // 5. CLIENT PORTAL, TIMELINE & SUPABASE CRUD
-    // ==========================================
-    function openPortal() {
-      document.getElementById('portalOverlay').classList.add('open');
-      checkSession();
-    }
-
-    function closePortal() {
-      document.getElementById('portalOverlay').classList.remove('open');
-    }
-
-    function switchAuthMode(mode) {
-      authMode = mode;
-      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
-      document.getElementById('authSubmitBtn').textContent =
-        mode === 'login' ? i18n[currentLang].authBtnLogin : i18n[currentLang].authBtnSignup;
-      document.getElementById('authAlert').className = 'alert-msg';
-    }
-
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value;
-      const alertBox = document.getElementById('authAlert');
-      alertBox.className = 'alert-msg';
-
-      let res;
-      if (authMode === 'login') {
-        res = await sb.auth.signInWithPassword({ email, password });
-      } else {
-        res = await sb.auth.signUp({ email, password });
-      }
-
-      if (res.error) {
-        alertBox.className = 'alert-msg error';
-        alertBox.textContent = res.error.message;
-        return;
-      }
-
-      if (authMode === 'signup' && !res.data.session) {
-        alertBox.className = 'alert-msg success';
-        alertBox.textContent = currentLang === 'ru'
-          ? 'Аккаунт создан! Проверьте почту для подтверждения или выполните вход.'
-          : 'Account created! Please check your email to confirm or sign in.';
-        return;
-      }
-
-      await checkSession();
-    }
-
-    async function handleLogout() {
-      await sb.auth.signOut();
-      currentUser = null;
-      document.getElementById('portalHeaderBtn').textContent = i18n[currentLang].navPortal;
-      document.getElementById('portalAuthView').style.display = 'block';
-      document.getElementById('portalWorkspaceView').style.display = 'none';
-    }
-
-    async function checkSession() {
-      const { data } = await sb.auth.getSession();
-      if (data && data.session && data.session.user) {
-        currentUser = data.session.user;
-        const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL;
-
-        document.getElementById('portalHeaderBtn').textContent = i18n[currentLang].navPortalActive;
-        document.getElementById('portalAuthView').style.display = 'none';
-        document.getElementById('portalWorkspaceView').style.display = 'block';
-        document.getElementById('userEmailDisplay').textContent = currentUser.email;
-
-        document.getElementById('adminRoleTag').style.display = isAdmin ? 'inline-block' : 'none';
-        document.getElementById('adminCreateBox').style.display = isAdmin ? 'block' : 'none';
-        document.getElementById('pTabRfqList').style.display = isAdmin ? 'inline-block' : 'none';
-        document.getElementById('pThAdminCol').style.display = isAdmin ? 'table-cell' : 'none';
-
-        await loadShipments();
-        if (isAdmin) {
-          await loadAdminRfqs();
-        }
-      } else {
-        document.getElementById('portalAuthView').style.display = 'block';
-        document.getElementById('portalWorkspaceView').style.display = 'none';
-      }
-    }
-
-    function switchPortalTab(tab) {
-      document.getElementById('pTabShipments').classList.toggle('active', tab === 'shipments');
-      document.getElementById('pTabNewOrder').classList.toggle('active', tab === 'newOrder');
-      document.getElementById('pTabRfqList').classList.toggle('active', tab === 'rfqList');
-
-      document.getElementById('viewShipments').style.display = tab === 'shipments' ? 'block' : 'none';
-      document.getElementById('viewNewOrder').style.display = tab === 'newOrder' ? 'block' : 'none';
-      document.getElementById('viewRfqList').style.display = tab === 'rfqList' ? 'block' : 'none';
-    }
-
-    function getStatusBadgeClass(status) {
-      if (status === 'Booking') return 'st-Booking';
-      if (status === 'At Port / Station') return 'st-AtPort';
-      if (status === 'In Transit') return 'st-InTransit';
-      if (status === 'Customs Clearance') return 'st-Customs';
-      if (status === 'Delivered') return 'st-Delivered';
-      return 'st-Booking';
-    }
-
-    function getLocalizedStatusText(status) {
-      const entry = STATUS_LABELS[status];
-      if (!entry) return status;
-      return currentLang === 'ru' ? entry.ru : entry.en;
-    }
-
-    function renderShipmentTimeline(status) {
-      const idx = TIMELINE_STAGES.findIndex(s => s.key === status);
-      const activeIndex = idx === -1 ? 0 : idx;
-
-      return `
-        <div class="shipment-timeline" aria-label="Shipment progress timeline">
-          ${TIMELINE_STAGES.map((stage, i) => {
-            const isDone = i < activeIndex || (status === 'Delivered' && i === TIMELINE_STAGES.length - 1);
-            const isActive = i === activeIndex && status !== 'Delivered';
-            const cls = isDone ? 'tl-step done' : (isActive ? 'tl-step active' : 'tl-step');
-            const dotContent = isDone ? '✓' : (isActive ? '•' : '');
-            const label = currentLang === 'ru' ? stage.ru : stage.en;
-            return `
-              <div class="${cls}">
-                <div class="tl-dot">${dotContent}</div>
-                <div class="tl-label">${label}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    async function loadShipments() {
-      if (!currentUser) return;
-      const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL;
-      const tbody = document.getElementById('shipmentsTbody');
-
-      const { data, error } = await sb
-        .from('shipments')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--danger);">${error.message}</td></tr>`;
-        return;
-      }
-
-      if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:28px;">${i18n[currentLang].pNoShipments}</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = data.map(item => {
-        const docsHtml = Array.isArray(item.documents) && item.documents.length > 0
-          ? item.documents.map(d => `<a href="${d.url}" target="_blank" rel="noopener" class="doc-link">📄 ${d.name}</a>`).join('')
-          : '<span style="color:var(--text-muted);font-size:12px;">—</span>';
-
-        const adminControls = isAdmin ? `
-          <td>
-            <select onchange="updateShipmentStatus('${item.id}', this.value)" style="padding:5px 8px;font-size:12px;">
-              <option value="Booking" ${item.status === 'Booking' ? 'selected' : ''}>Booking</option>
-              <option value="At Port / Station" ${item.status === 'At Port / Station' ? 'selected' : ''}>At Port / Station</option>
-              <option value="In Transit" ${item.status === 'In Transit' ? 'selected' : ''}>In Transit</option>
-              <option value="Customs Clearance" ${item.status === 'Customs Clearance' ? 'selected' : ''}>Customs Clearance</option>
-              <option value="Delivered" ${item.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-            </select>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${item.user_email}</div>
-          </td>
-        ` : '';
-
-        return `
-          <tr>
-            <td class="mono" style="font-weight:700;color:var(--navy-900);">${item.tracking_number}</td>
-            <td>
-              <div style="font-weight:600;">${item.route_title}</div>
-              <div class="mono" style="font-size:12px;color:var(--text-muted);">${item.container_number || 'TBA'}</div>
-              ${renderShipmentTimeline(item.status)}
-            </td>
-            <td><span class="status-pill ${getStatusBadgeClass(item.status)}">${getLocalizedStatusText(item.status)}</span></td>
-            <td class="mono" style="font-size:13px;">${item.eta || 'TBA'}</td>
-            <td>${docsHtml}</td>
-            ${adminControls}
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function handleAdminCreateShipment(e) {
-      e.preventDefault();
-      const clientEmail = document.getElementById('admClientEmail').value.trim();
-      const trackNo = document.getElementById('admTrackNo').value.trim();
-      const route = document.getElementById('admRoute').value.trim();
-      const container = document.getElementById('admContainer').value.trim();
-      const status = document.getElementById('admStatus').value;
-      const eta = document.getElementById('admEta').value || null;
-      const docName = document.getElementById('admDocName').value.trim();
-      const docUrl = document.getElementById('admDocUrl').value.trim();
-
-      const docs = (docName && docUrl) ? [{ name: docName, url: docUrl }] : [];
-      const msgBox = document.getElementById('portalMsg');
-
-      const { error } = await sb.from('shipments').insert([{
-        user_email: clientEmail,
-        tracking_number: trackNo,
-        route_title: route,
-        container_number: container,
-        status: status,
-        eta: eta,
-        documents: docs
-      }]);
-
-      if (error) {
-        msgBox.className = 'alert-msg error';
-        msgBox.textContent = error.message;
-        return;
-      }
-
-      msgBox.className = 'alert-msg success';
-      msgBox.textContent = currentLang === 'ru'
-        ? `Отгрузка ${trackNo} успешно создана для ${clientEmail}.`
-        : `Shipment ${trackNo} created for ${clientEmail}.`;
-      e.target.reset();
-      await loadShipments();
-    }
-
-    async function updateShipmentStatus(id, newStatus) {
-      const msgBox = document.getElementById('portalMsg');
-      const { error } = await sb.from('shipments').update({ status: newStatus }).eq('id', id);
-      if (error) {
-        msgBox.className = 'alert-msg error';
-        msgBox.textContent = error.message;
-        return;
-      }
-      msgBox.className = 'alert-msg success';
-      msgBox.textContent = currentLang === 'ru' ? 'Статус перевозки обновлен.' : 'Shipment status updated.';
-      await loadShipments();
-    }
-
-    async function handlePortalOrderSubmit(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const company = document.getElementById('pOrderCompany').value;
-      const route = document.getElementById('pOrderRoute').value;
-      const equip = document.getElementById('pOrderEquip').value;
-      const curr = document.getElementById('pOrderCurr').value;
-      const details = document.getElementById('pOrderDetails').value;
-      const msgBox = document.getElementById('portalMsg');
-
-      const { error } = await sb.from('rfq_requests').insert([{
-        company_name: company,
-        email: currentUser.email,
-        route: route,
-        equipment: equip,
-        cargo_details: details,
-        payment_currency: curr
-      }]);
-
-      if (error) {
-        msgBox.className = 'alert-msg error';
-        msgBox.textContent = error.message;
-        return;
-      }
-
-      msgBox.className = 'alert-msg success';
-      msgBox.textContent = currentLang === 'ru'
-        ? 'Заявка отправлена диспетчеру BOSS EXPRESS. После букирования груз появится в разделе «Мои перевозки».'
-        : 'Order submitted to BOSS EXPRESS dispatch. Once booked, your shipment will appear under "My Shipments".';
-      e.target.reset();
-      switchPortalTab('shipments');
-    }
-
-    async function loadAdminRfqs() {
-      const tbody = document.getElementById('adminRfqTbody');
-      const { data, error } = await sb
-        .from('rfq_requests')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error || !data) return;
-      tbody.innerHTML = data.map(r => `
-        <tr>
-          <td class="mono" style="font-size:12px;">${new Date(r.created_at).toLocaleDateString()}</td>
-          <td>
-            <div style="font-weight:600;">${r.company_name || '—'}</div>
-            <div class="mono" style="font-size:12px;color:var(--accent-orange);">${r.email}</div>
-          </td>
-          <td>
-            <div style="font-weight:600;">${r.route || '—'}</div>
-            <div style="font-size:12px;color:var(--text-muted);">${r.equipment || ''}</div>
-          </td>
-          <td class="mono" style="font-weight:600;">${r.payment_currency || 'USD'}</td>
-          <td style="font-size:13px;color:var(--text-secondary);">${r.cargo_details || ''}</td>
-        </tr>
-      `).join('');
-    }
-
-    // Initialize page state with automatic RU/EN detection
     applyLanguage(currentLang);
-    checkSession();
   </script>
 </body>
 </html>
