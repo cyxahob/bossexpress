@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOSS EXPRESS | International Multimodal Freight Forwarding</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-primary: #FFFFFF;
@@ -25,14 +22,11 @@
       --border-strong: #CBD5E1;
       --success: #0F766E;
       --success-bg: #CCFBF1;
-      --warning: #B45309;
-      --warning-bg: #FEF3C7;
-      --danger: #B91C1C;
-      --danger-bg: #FEE2E2;
       --radius: 4px;
       --shadow-sm: 0 1px 3px rgba(0, 36, 61, 0.06);
       --shadow-md: 0 8px 24px rgba(0, 36, 61, 0.08);
-      --shadow-lg: 0 20px 48px rgba(0, 36, 61, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     * {
@@ -46,7 +40,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.6;
@@ -55,7 +49,7 @@
     }
 
     .mono {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
     }
 
     .container {
@@ -1000,7 +994,7 @@
           <button type="button" class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
           <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <a href="#rfq" class="btn btn-navy btn-sm" data-i18n="navEmailCta">Написать на почту</a>
+        <a href="mailto:logistics@bossexpress-cargo.ru" class="btn btn-navy btn-sm" data-i18n="navEmailCta">Написать на почту</a>
       </div>
     </div>
   </header>
@@ -1036,10 +1030,10 @@
         </div>
       </div>
 
-      <!-- Express RFQ Card -->
+      <!-- Express RFQ Card (no contact/email inputs) -->
       <div class="quick-card">
         <div class="quick-card-header">
-          <span class="quick-card-title" data-i18n="quickTitle">Экспресс-запрос ставки</span>
+          <span class="quick-card-title" data-i18n="quickTitle">Быстрый шаблон письма</span>
           <span class="sla-tag mono">MAILTO</span>
         </div>
         <form id="heroQuickForm" onsubmit="handleQuickSubmit(event)">
@@ -1060,13 +1054,9 @@
             <label for="hqWeight" data-i18n="hqWeightLabel">Вес брутто / Объем / Наименование</label>
             <input type="text" id="hqWeight" required data-i18n-placeholder="hqWeightPh" placeholder="18 500 кг, оборудование (код ТН ВЭД)" />
           </div>
-          <div class="form-group">
-            <label for="hqContact" data-i18n="hqContactLabel">Контакт для ответа (Email или телефон)</label>
-            <input type="text" id="hqContact" required data-i18n-placeholder="hqContactPh" placeholder="name@company.ru / +7..." />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="hqSubmitBtn">Открыть письмо с запросом</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="hqSubmitBtn">Открыть письмо в почтовом клиенте</button>
           <p class="form-disclaimer" data-i18n="formNotice">
-            Данные не сохраняются на сайте: кнопка открывает черновик письма на logistics@bossexpress-cargo.ru в вашем почтовом клиенте.
+            Полей ввода контактов на сайте нет: форма только подставляет параметры груза в черновик письма на logistics@bossexpress-cargo.ru.
           </p>
         </form>
       </div>
@@ -1366,14 +1356,14 @@
     </div>
   </section>
 
-  <!-- RFQ & Contact Section -->
+  <!-- RFQ & Contact Section (no contact/email inputs) -->
   <section id="rfq">
     <div class="container rfq-grid">
       <div>
         <div class="eyebrow" data-i18n="rfqEyebrow">КОММЕРЧЕСКИЙ ОТДЕЛ</div>
-        <h2 data-i18n="rfqTitle">Запрос коммерческого предложения (RFQ)</h2>
+        <h2 data-i18n="rfqTitle">Конструктор письма RFQ</h2>
         <p class="section-lead" style="margin-bottom:28px;" data-i18n="rfqLead">
-          Форма не сохраняет данные на сервере — при отправке формируется письмо на почту операционного деска.
+          На сайте нет форм сбора контактов и серверного хранения. Заполните параметры груза и откройте готовое письмо на почту операционного деска.
         </p>
 
         <div class="contact-card">
@@ -1402,17 +1392,6 @@
       <div class="rfq-form-box">
         <div id="rfqAlert" class="alert-msg"></div>
         <form id="mainRfqForm" onsubmit="handleMainRfqSubmit(event)">
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="rfqCompany" data-i18n="fCompanyLabel">Компания / Контакт</label>
-              <input type="text" id="rfqCompany" required data-i18n-placeholder="fCompanyPh" placeholder="Название компании" />
-            </div>
-            <div class="form-group">
-              <label for="rfqEmail" data-i18n="fEmailLabel">Обратный Email</label>
-              <input type="email" id="rfqEmail" required data-i18n-placeholder="fEmailPh" placeholder="logistics@company.ru" />
-            </div>
-          </div>
-
           <div class="form-row-2">
             <div class="form-group">
               <label for="rfqRoute" data-i18n="fRouteLabel">Маршрут (Откуда → Куда)</label>
@@ -1458,7 +1437,7 @@
 
           <button type="submit" class="btn btn-primary" style="width:100%;" id="rfqSubmitBtn" data-i18n="fSubmitBtn">Сформировать письмо RFQ</button>
           <p class="form-disclaimer" data-i18n="formNotice">
-            Данные не сохраняются на сайте: кнопка открывает черновик письма на logistics@bossexpress-cargo.ru в вашем почтовом клиенте.
+            Полей ввода контактов на сайте нет: форма только подставляет параметры груза в черновик письма на logistics@bossexpress-cargo.ru.
           </p>
         </form>
       </div>
@@ -1471,8 +1450,8 @@
       <div class="footer-inner">
         <div>
           <div style="font-weight:700;font-size:17px;color:#FFFFFF;letter-spacing:0.04em;margin-bottom:6px;">BOSS EXPRESS</div>
-          <div style="max-width:520px;color:#94A3B8;" data-i18n="footerDesc">
-            Информационная витрина по международным контейнерным, железнодорожным и автомобильным перевозкам. Данные не сохраняются в базах на сайте, сторонние счетчики и рекламные cookies не используются (localStorage хранит только выбранный язык RU/EN). Материалы не являются публичной офертой.
+          <div style="max-width:540px;color:#94A3B8;" data-i18n="footerDesc">
+            Информационная витрина по международным контейнерным, железнодорожным и автомобильным перевозкам. Данные не сохраняются на сайте, внешние шрифты и трекеры не подключены, рекламные cookies не используются (localStorage хранит только выбранный язык RU/EN). Материалы не являются публичной офертой.
           </div>
         </div>
         <div>
@@ -1541,7 +1520,7 @@
         metric1: 'Международных торговых регионов',
         metric2: 'Валют расчетов (RUB, CNY, USD, EUR, AED)',
         metric3: 'Расчет ставки по запросу RFQ',
-        quickTitle: 'Экспресс-запрос ставки',
+        quickTitle: 'Быстрый шаблон письма',
         hqRouteLabel: 'Маршрут (Откуда → Куда)',
         hqRoutePh: 'Например: Нинбо → Москва (Ворсино)',
         hqEquipLabel: 'Тип оборудования / загрузки',
@@ -1551,10 +1530,8 @@
         optFtl: 'Автофура (FTL 20т / 82–90 м³)',
         hqWeightLabel: 'Вес брутто / Объем / Наименование',
         hqWeightPh: '18 500 кг, оборудование (код ТН ВЭД)',
-        hqContactLabel: 'Контакт для ответа (Email или телефон)',
-        hqContactPh: 'name@company.ru / +7...',
-        hqSubmitBtn: 'Открыть письмо с запросом',
-        formNotice: 'Данные не сохраняются на сайте: кнопка открывает черновик письма на logistics@bossexpress-cargo.ru в вашем почтовом клиенте.',
+        hqSubmitBtn: 'Открыть письмо в почтовом клиенте',
+        formNotice: 'Полей ввода контактов на сайте нет: форма только подставляет параметры груза в черновик письма на logistics@bossexpress-cargo.ru.',
         srvEyebrow: 'КОМПЕТЕНЦИИ',
         srvTitle: 'Ключевые экспедиторские сервисы',
         srvLead: 'Проектируем оптимальные цепочки поставок на базе морского, железнодорожного и автомобильного транспорта под ваш бюджет и сроки контракта.',
@@ -1638,8 +1615,8 @@
         thTransit: 'Транзитное время',
         thRate: "Ориентир 40'HC / FTL",
         rfqEyebrow: 'КОММЕРЧЕСКИЙ ОТДЕЛ',
-        rfqTitle: 'Запрос коммерческого предложения (RFQ)',
-        rfqLead: 'Форма не сохраняет данные на сервере — при отправке формируется письмо на почту операционного деска.',
+        rfqTitle: 'Конструктор письма RFQ',
+        rfqLead: 'На сайте нет форм сбора контактов и серверного хранения. Заполните параметры груза и откройте готовое письмо на почту операционного деска.',
         cntLegalLabel: 'Проект / Статус',
         cntLegalVal: 'BOSS EXPRESS (информационная витрина)',
         cntEmailLabel: 'Единый отдел котировок и логистики',
@@ -1648,10 +1625,6 @@
         cntHoursLabel: 'Режим работы операционного офиса',
         cntHoursVal: 'Москва, Пн–Пт 09:00–19:00 (MSK / UTC+3)',
         cntPayLabel: 'Валюты контрактов и взаиморасчетов',
-        fCompanyLabel: 'Компания / Контакт',
-        fCompanyPh: 'Название компании',
-        fEmailLabel: 'Обратный Email',
-        fEmailPh: 'logistics@company.ru',
         fRouteLabel: 'Маршрут (Откуда → Куда)',
         fRoutePh: 'Шанхай → Москва (Ворсино)',
         fEquipLabel: 'Оборудование / Объем',
@@ -1670,7 +1643,7 @@
         fDetailsPh: 'Укажите характер груза, вес брутто (кг), количество мест, класс опасности (если есть) и плановую дату готовности...',
         fSubmitBtn: 'Сформировать письмо RFQ',
         rfqMailtoMsg: 'Открыт черновик письма на logistics@bossexpress-cargo.ru. Данные на сайте не сохранялись.',
-        footerDesc: 'Информационная витрина по международным контейнерным, железнодорожным и автомобильным перевозкам. Данные не сохраняются в базах на сайте, сторонние счетчики и рекламные cookies не используются (localStorage хранит только выбранный язык RU/EN). Материалы не являются публичной офертой.',
+        footerDesc: 'Информационная витрина по международным контейнерным, железнодорожным и автомобильным перевозкам. Данные не сохраняются на сайте, внешние шрифты и трекеры не подключены, рекламные cookies не используются (localStorage хранит только выбранный язык RU/EN). Материалы не являются публичной офертой.',
         footerContactTitle: 'Операционный контакт',
         footerRights: 'Информационный ресурс.'
       },
@@ -1692,7 +1665,7 @@
         metric1: 'Global trade regions covered',
         metric2: 'Settlement currencies (RUB, CNY, USD, EUR, AED)',
         metric3: 'Standard RFQ quotation turnaround',
-        quickTitle: 'Express Rate Inquiry',
+        quickTitle: 'Quick Email Draft',
         hqRouteLabel: 'Route (Origin → Destination)',
         hqRoutePh: 'e.g., Ningbo → Moscow (Vorsino)',
         hqEquipLabel: 'Equipment / Cargo Type',
@@ -1702,10 +1675,8 @@
         optFtl: 'FTL Truck (20t / 82–90 CBM)',
         hqWeightLabel: 'Gross Weight / Volume / Commodity',
         hqWeightPh: '18,500 kg, machinery (HS Code)',
-        hqContactLabel: 'Reply Contact (Email or Phone)',
-        hqContactPh: 'name@company.com / +1...',
-        hqSubmitBtn: 'Compose RFQ Email',
-        formNotice: 'No data is stored on this site: the button opens an email draft to logistics@bossexpress-cargo.ru in your mail client.',
+        hqSubmitBtn: 'Open Draft in Mail Client',
+        formNotice: 'No contact input fields on this site: the form only populates an email draft to logistics@bossexpress-cargo.ru.',
         srvEyebrow: 'CORE CAPABILITIES',
         srvTitle: 'Freight Forwarding Services',
         srvLead: 'Indicative routing options combining Ocean, Block Train Rail, and Cross-Border Trucking.',
@@ -1789,8 +1760,8 @@
         thTransit: 'Transit Time',
         thRate: "Indicative 40'HC / FTL",
         rfqEyebrow: 'COMMERCIAL DESK',
-        rfqTitle: 'Request for Quotation (RFQ)',
-        rfqLead: 'No data is stored on the website — submitting opens an email draft to the operations desk.',
+        rfqTitle: 'RFQ Email Builder',
+        rfqLead: 'No contact forms or server storage on this site. Enter cargo parameters and open a draft to the operations desk.',
         cntLegalLabel: 'Project / Status',
         cntLegalVal: 'BOSS EXPRESS (informational showcase)',
         cntEmailLabel: 'Centralized Pricing & Operations Desk',
@@ -1799,10 +1770,6 @@
         cntHoursLabel: 'Operations Desk Hours',
         cntHoursVal: 'Moscow, Mon–Fri 09:00–19:00 (MSK / UTC+3)',
         cntPayLabel: 'Contract & Settlement Currencies',
-        fCompanyLabel: 'Company / Contact',
-        fCompanyPh: 'Company name',
-        fEmailLabel: 'Reply Email',
-        fEmailPh: 'logistics@company.com',
         fRouteLabel: 'Route (Origin → Destination)',
         fRoutePh: 'Shanghai → Moscow (Vorsino)',
         fEquipLabel: 'Equipment / Volume',
@@ -1821,7 +1788,7 @@
         fDetailsPh: 'Specify commodity, gross weight (kg), package count, DG class (if any), and cargo readiness date...',
         fSubmitBtn: 'Compose RFQ Email',
         rfqMailtoMsg: 'Email draft opened for logistics@bossexpress-cargo.ru. Nothing was stored on the website.',
-        footerDesc: 'Informational showcase for container sea, block train rail, and road freight. No data is stored in databases on this site, and no third-party trackers or advertising cookies are used (localStorage stores only the selected RU/EN language). Not a public offer.',
+        footerDesc: 'Informational showcase for container sea, block train rail, and road freight. No data is stored on this site, external fonts and trackers are disabled, and no advertising cookies are used (localStorage stores only the selected RU/EN language). Not a public offer.',
         footerContactTitle: 'Operations Contact',
         footerRights: 'Informational resource.'
       }
@@ -1943,18 +1910,15 @@
       const route = document.getElementById('hqRoute').value;
       const equip = document.getElementById('hqEquip').value;
       const weight = document.getElementById('hqWeight').value;
-      const contact = document.getElementById('hqContact').value;
 
-      const subject = encodeURIComponent(`Express RFQ: ${route} (${equip})`);
-      const body = encodeURIComponent(`Route: ${route}\nEquipment: ${equip}\nCargo & Weight: ${weight}\nContact: ${contact}`);
+      const subject = encodeURIComponent(`RFQ: ${route} (${equip})`);
+      const body = encodeURIComponent(`Route: ${route}\nEquipment: ${equip}\nCargo & Weight: ${weight}`);
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
       e.target.reset();
     }
 
     function handleMainRfqSubmit(e) {
       e.preventDefault();
-      const company = document.getElementById('rfqCompany').value;
-      const email = document.getElementById('rfqEmail').value;
       const route = document.getElementById('rfqRoute').value;
       const equip = document.getElementById('rfqEquip').value;
       const inco = document.getElementById('rfqIncoterms').value;
@@ -1965,9 +1929,9 @@
       alertBox.className = 'alert-msg success';
       alertBox.textContent = i18n[currentLang].rfqMailtoMsg;
 
-      const subject = encodeURIComponent(`RFQ [${company}]: ${route}`);
+      const subject = encodeURIComponent(`RFQ: ${route}`);
       const body = encodeURIComponent(
-        `Company/Contact: ${company}\nReply Email: ${email}\nRoute: ${route}\nEquipment: ${equip}\nIncoterms: ${inco}\nPayment Currency: ${payCurr}\n\nDetails:\n${details}`
+        `Route: ${route}\nEquipment: ${equip}\nIncoterms: ${inco}\nPayment Currency: ${payCurr}\n\nDetails:\n${details}`
       );
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
       e.target.reset();
